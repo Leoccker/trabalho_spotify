@@ -149,8 +149,8 @@ void process_chunk(char *chunk, size_t chunk_size, WordCount **words, int *word_
             
             // Extrair campos: artist, song, link, text
             char *artist_name = extract_csv_field(&ptr);
-            char *song = extract_csv_field(&ptr);
-            char *link = extract_csv_field(&ptr);
+            extract_csv_field(&ptr);  // Pula song (não usado)
+            extract_csv_field(&ptr);  // Pula link (não usado)
             char *text = extract_csv_field(&ptr);
             
             if (artist_name != NULL && strlen(artist_name) > 0) {
@@ -206,7 +206,7 @@ int main(int argc, char **argv) {
     
     // --- Lógica do Mestre ---
     if (rank == 0) {
-        printf("=== Análise Paralela de Dados do Spotify com MPI ===\n");
+        printf("Análise Paralela de Dados do Spotify com MPI\n");
         printf("Número de processos: %d\n", nprocs);
         printf("Arquivo: %s\n\n", filename);
         
@@ -341,9 +341,7 @@ int main(int argc, char **argv) {
         qsort(words, word_count, sizeof(WordCount), compare_word_count);
         qsort(artists, artist_count, sizeof(ArtistCount), compare_artist_count);
 
-        printf("\n================================================\n");
         printf("RESULTADOS DA ANÁLISE\n");
-        printf("================================================\n\n");
         
         printf("--- Top %d Artistas com Mais Músicas ---\n", TOP_N);
         for(int i = 0; i < TOP_N && i < artist_count; i++) {
@@ -355,12 +353,12 @@ int main(int argc, char **argv) {
             printf("%3d. %-30s %10d ocorrências\n", i + 1, words[i].word, words[i].count);
         }
         
-        printf("\n================================================\n");
+        printf("\n");
         printf("Estatísticas:\n");
         printf("  - Total de artistas únicos: %d\n", artist_count);
         printf("  - Total de palavras únicas: %d\n", word_count);
         printf("  - Tempo de execução: %.3f segundos\n", end_time - start_time);
-        printf("================================================\n");
+        printf("\n");
         
         free(words);
         free(artists);
